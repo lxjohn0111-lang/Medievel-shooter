@@ -17,6 +17,7 @@ Keyboard and mouse:
 - G: sound a horn call (earned with kill streaks)
 - Hold Tab: battle scoreboard
 - P or Esc: pause
+- Enter: skip the training drill (it can be replayed from the pause menu)
 
 Touch:
 - Left stick: move
@@ -30,3 +31,4 @@ Touch:
 - Circle-arrow button: span the crossbow
 - Heart button: drink a healing draught
 - Horn, scoreboard and pause buttons at the top right
+- Tap "skip" on the drill card to skip the training drill

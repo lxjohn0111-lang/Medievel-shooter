@@ -1,10 +1,11 @@
 Bannerfall is a first-person medieval war game in hand-crafted pixel art. You are a knight in the front rank of the Sunbanner host. The Red Host of Vargoth is marching on the Marches of Aurel, and every battle is fought by whole armies around you: swordsmen, spearmen, archers, crossbowmen, knights, standard bearers and thundering lancers.
 
-The battle starts the moment the game loads. The lines form, the captain calls out, the war horns sound, the drums count down and both hosts charge. Fight with sword and shield, chaining combos, landing heavy blows, parrying on time and bashing with your shield. Or switch to the crossbow, aim down the stock and pick off archers on the walls with headshots.
+The game starts the moment it loads: new knights get a quick drill on a straw dummy behind the lines, then the battle begins. The lines form, the captain calls out, the war horns sound, the drums count down and both hosts charge. Fight with sword and shield, chaining combos, landing heavy blows, parrying on time and bashing with your shield. Or switch to the crossbow, aim down the stock and pick off archers on the walls with headshots.
 
 Every kill counts. Kill streaks charge your war horn: a Rally Horn that heals and empowers your allies, an Arrow Volley that darkens the sky, or a Trebuchet Strike that brings three great stones down wherever you aim. Medals, ranks and boons follow every fight.
 
 Features:
+- A quick hands-on training drill on a straw dummy for new knights, right before the first battle
 - 5 epic campaign battles: open-field conquest at Ashford, the siege of Greywall with trebuchets and a gate to break, the night defence of burning Millbrook, the bridge at Ravenford with Vargoth the Red, and the undead Hollow Keep
 - The Last Stand: survive endless waves on Windmill Hill and beat your best
 - Over 40 soldiers fighting at once, with cavalry charges, wall archers, bosses and heroes

@@ -337,6 +337,8 @@ export class Battle {
   update(dt) {
     if (this.over) { for (const p of this.points) p.update(dt, true); return; }
     const g = this.g, army = g.army, P = g.player;
+    // the host waits in formation while a newcomer drills behind the lines
+    if (!this.live && g.tutorial?.holding) { for (const p of this.points) p.update(dt, Math.hypot(p.x - P.pos.x, p.z - P.pos.z) < 120); return; }
     this.t += dt;
     // pre-battle: the lines form, the horns sound, then the charge
     if (!this.live) {

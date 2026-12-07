@@ -143,7 +143,7 @@ export class HUD {
     this.hintT -= dt;
     if (this.hintT <= 0) {
       this.hintEl.classList.remove('on');
-      if (this.hintQueue.length && this.hintT < -0.5 && !P.dead) { const t = this.hintQueue.shift(); this.hintEl.innerHTML = t; this.hintEl.classList.add('on'); this.hintT = 6.5; }
+      if (this.hintQueue.length && this.hintT < -0.5 && !P.dead && !g.tutorial?.active) { const t = this.hintQueue.shift(); this.hintEl.innerHTML = t; this.hintEl.classList.add('on'); this.hintT = 6.5; }
     }
     this.clickPlay.style.display = (!g.input.locked && !g.input.freeMouse && !g.input.touch && !this.modal && !P.dead) ? 'block' : 'none';
     if (g.input.everLocked) this.clickPlay.textContent = 'Click to resume';
@@ -390,7 +390,7 @@ export class HUD {
   }
   updateWaypoint(dt) {
     const g = this.g, P = g.player, t = g.questTarget();
-    const hide = !t || P.dead || this.modal || !g.started;
+    const hide = !t || P.dead || this.modal || !g.started || g.tutorial?.active;
     this.wpA = clamp((this.wpA || 0) + (hide ? -dt : dt) * 3, 0, 1);
     if (this.wpA <= 0) { if (this.wp.style.display !== 'none') this.wp.style.display = 'none'; return; }
     if (hide && !this.wpLast) return;

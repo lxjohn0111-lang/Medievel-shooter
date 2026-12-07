@@ -25,8 +25,9 @@ Everything needed for the CrazyGames developer portal submission.
 
 ## What the game does with the SDK
 
-- `loadingStart` / `loadingStop` around world generation. The first battle
-  starts the moment loading ends. There is no title menu.
+- `loadingStart` / `loadingStop` around world generation. Play starts the moment
+  loading ends (a short skippable training drill for first-time players,
+  then the first battle). There is no title menu.
 - `gameplayStart` / `gameplayStop` around play. Gameplay stops while the
   pause menu, the death screen, the results screen, the boon choice or the
   War Camp is open.

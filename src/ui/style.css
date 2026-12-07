@@ -422,3 +422,16 @@ body.touchmode .arms { bottom: auto; top: calc(110px * var(--ts, 1) + 40px); }
 .touch .t-reload { right: calc(192 * var(--u) + env(safe-area-inset-right)); bottom: calc(124 * var(--u)); width: calc(50 * var(--u)); height: calc(50 * var(--u)); font-size: calc(20 * var(--u)); }
 .touch .t-horn { right: calc(114 * var(--u) + env(safe-area-inset-right)); top: calc(12 * var(--u)); width: calc(42 * var(--u)); height: calc(42 * var(--u)); font-size: calc(17 * var(--u)); }
 #ui.modal-open .banner, #ui.modal-open .medals, #ui.modal-open .kconfirm, #ui.modal-open .hint, #ui.modal-open .capture, #ui.modal-open .countdown, #ui.modal-open .wp, #ui.modal-open .float, #ui.modal-open .bubble, #ui.modal-open .toasts, #ui.modal-open .deathcam, #ui.modal-open .board, #ui.modal-open .clickplay { visibility: hidden; }
+
+/* training drill */
+.tut-title { font-size: calc(20px * var(--s)); color: var(--gold); margin-bottom: calc(6px * var(--s)); text-shadow: 2px 2px 0 var(--ink); letter-spacing: 1px; }
+.tut-sub { font-size: max(var(--fmin, 0px), calc(13px * var(--s))); color: var(--cream); opacity: 0.78; margin-top: calc(5px * var(--s)); max-width: calc(380px * var(--s)); white-space: normal; text-shadow: 1px 1px 0 var(--ink); }
+.tut-sub:empty { display: none; }
+.tut-or { font-size: calc(13px * var(--s)); color: var(--gold2); text-transform: uppercase; letter-spacing: 1px; }
+.tut.final .tut-title { visibility: hidden; }
+#ui.drill .warbar, #ui.drill .objective, #ui.drill .capture, #ui.drill .killfeed, #ui.drill .countdown { visibility: hidden; }
+.touchmode .tut { bottom: auto; top: calc(38px * var(--s)); transform-origin: 50% 0; transform: translateX(-50%) scale(0.6); }
+.touchmode .tut.on { transform: translateX(-50%) scale(0.72); }
+.touchmode .tut-title { display: none; }
+.tut-skip { top: calc(3px * var(--s)); bottom: auto; }
+#ui.drill .clickplay { top: auto; bottom: calc(300px * var(--s)); }

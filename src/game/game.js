@@ -18,6 +18,7 @@ import { SWORDS } from '../entities/models.js';
 import { Player } from './player.js';
 import { Army } from './army.js';
 import { Projectiles } from './projectiles.js';
+import { Tutorial } from './tutorial.js';
 import { Battle, BATTLES, LAST_STAND } from './battle.js';
 import { rankName, xpFor, STREAKS, MEDALS } from './progression.js';
 import { Input } from './input.js';
@@ -37,7 +38,7 @@ function defaultState() {
   return {
     v: 1, level: 1, xp: 0, gold: 0, potions: 3, maxPotions: 3, sword: 0, shield: 0, armor: 0, xbow: 0,
     perks: {}, pendingPerks: 0, battle: 0, tier: 0, stars: {}, kills: 0, deaths: 0, wins: 0, battles: 0,
-    hints: [], lastStand: false, bestWave: 0, endingSeen: false, medals: {},
+    hints: [], lastStand: false, bestWave: 0, endingSeen: false, medals: {}, tutorialDone: false,
   };
 }
 
@@ -105,8 +106,10 @@ export class Game {
     this.windmills = this.arch.anim.filter((a) => a.type === 'spin');
     this.hud.shownHints = new Set(this.state.hints || []);
     progress(0.86, 'Sounding the horns…'); await nextFrame();
-    // the war begins at once: draw up the current battle
-    this.startBattle(this.campaignDef(), { quiet: true });
+    // the war begins at once: draw up the current battle (a newcomer first
+    // drills on a straw dummy behind the lines while the host waits)
+    this.tutorial = new Tutorial(this);
+    this.startBattle(this.campaignDef(), { quiet: true, tutorial: !this.state.tutorialDone });
     this.equipChanged();
     this.applySettings();
     window.addEventListener('resize', () => this.resize());
@@ -131,6 +134,7 @@ export class Game {
 
   startBattle(def, opts = {}) {
     const S = this.state, P = this.player;
+    this.tutorial?.cleanup();
     if (this.battle) this.battle.dispose();
     this.battle = new Battle(this, def, { tier: def.mode === 'waves' ? 0 : S.tier });
     this.battle.setup();
@@ -147,6 +151,7 @@ export class Game {
     this.pipeline.params.saturation = 1.18;
     this.hud.onBattleStart(this.battle);
     this.hud.updateStats(); this.hud.updateAmmo(); this.hud.setStreak(this.streak, this.ready);
+    if (opts.tutorial) this.tutorial.begin();
     if (!opts.quiet) { this.platform.gameplayStart(); if (!this.input.touch) this.input.requestLock(); }
   }
 
@@ -157,6 +162,8 @@ export class Game {
     S.battles++;
   }
   replayBattle() { this.startBattle(this.battle.def); }
+  // the training drill again, before the next campaign battle (pause menu)
+  startTutorial() { this.startBattle(this.campaignDef(), { tutorial: true }); }
   playBattle(i) { this.startBattle(i === 'last' ? LAST_STAND : BATTLES[i]); }
 
   // ------------------------------------------------------------------ helpers
@@ -268,7 +275,8 @@ export class Game {
       targets.push([d, e]);
     }
     targets.sort((a, b) => a[0] - b[0]);
-    let hits = 0;
+    // the straw dummy of the training drill takes blows too
+    let hits = this.tutorial?.strike(kind, reach, arc) ? 1 : 0;
     const B = this.battle;
     for (const [, e] of targets.slice(0, maxHits)) {
       const crit = Math.random() < st.crit + (kind === 'heavy' ? 0.12 : 0);
@@ -592,7 +600,7 @@ export class Game {
       this.audio.play('denied');
       return;
     }
-    if (!this.battle.live || this.battle.over) return;
+    if ((!this.battle.live && !this.tutorial?.active) || this.battle.over) return;
     P.startAction('horn');
     this.hornCall = this.ready.shift();
     this.hornAim = this.aimPoint();
@@ -654,7 +662,8 @@ export class Game {
   }
 
   // ------------------------------------------------------------------ save & settings
-  restart() { this.platform.removeItem(SAVE_KEY); this.wiping = true; location.reload(); }
+  // a new campaign keeps only the fact that the drill was done
+  restart() { this.save(); this.platform.setItem(SAVE_KEY, JSON.stringify({ tutorialDone: true, hints: this.state.hints })); this.wiping = true; location.reload(); }
   save() {
     if (this.wiping) return;
     this.state.hints = [...this.hud.shownHints];
@@ -759,6 +768,7 @@ export class Game {
     const modal = !!this.hud.modal;
     inp.enabled = !modal;
     P.update(dt);
+    this.tutorial.update(dt);
     if (!P.dead) this.blockers(P.pos, P.radius);
     // the hosts, their missiles and the battle itself
     this.army.update(dt, this.camera.position);

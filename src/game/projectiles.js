@@ -191,6 +191,8 @@ export class Projectiles {
         return 'gone';
       }
     }
+    // the training dummy
+    if (p.kind === 'pbolt' && g.tutorial?.dummy) { const r = g.tutorial.boltTest(p, a, b); if (r) return r; }
     // terrain, walls
     const gy = g.terrain.getHeight(b.x, b.z);
     if (b.y <= gy || g.colliders.solidAt(b.x, b.z, b.y)) {

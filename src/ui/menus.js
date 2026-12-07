@@ -50,6 +50,7 @@ export function openPause(g) {
         <button class="btn" data-a="settings">Settings</button>
         <button class="btn" data-a="controls">Controls</button>
         <button class="btn" data-a="camp">Retreat to the War Camp (forfeit this battle)</button>
+        ${g.tutorial?.active ? '' : `<button class="btn" data-a="drill">Training drill${g.battle?.live ? ' (forfeit this battle)' : ': practise the basics'}</button>`}
         <button class="btn" data-a="restart" style="opacity:.8">Begin a new campaign…</button>`;
     } else if (tab === 'settings') {
       const sl = (k, label, min, max, stepv) => `<div class="set"><span>${label}</span><input type="range" min="${min}" max="${max}" step="${stepv}" value="${set[k]}" data-k="${k}"></div>`;
@@ -79,6 +80,7 @@ export function openPause(g) {
       if (a === 'resume') g.hud.closeModal();
       else if (a === 'doRestart') g.restart();
       else if (a === 'camp') { g.hud.closeModal(true); g.setPaused(false); openCamp(g); }
+      else if (a === 'drill') { g.hud.closeModal(true); g.setPaused(false); g.startTutorial(); }
       else render(a);
     });
   };

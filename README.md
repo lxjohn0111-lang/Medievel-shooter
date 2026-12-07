@@ -10,8 +10,22 @@ vegetation, sky, character models, viewmodel and sword animations as
 *Knight of Merrowdale*. The war layer is new: armies, battles, objectives,
 cavalry, sieges, horn calls, the crossbow, ranks and the War Camp.
 
-There is no title screen. The first battle starts as soon as the world has
-loaded, and menus appear only when you pause or when a battle ends.
+There is no title screen. The game starts as soon as the world has loaded,
+and menus appear only when you pause or when a battle ends.
+
+**Training drill.** A first-time player starts with a short drill.
+- **Where:** on a straw dummy just behind the Sun lines, while the army waits
+  in formation for the Battle of Ashford Field.
+- **What it teaches:** nine bite-sized steps: look, walk, a 3-hit combo, a
+  heavy blow, block and parry, dodge roll, switching to the crossbow,
+  aimed shots, and sounding a horn call.
+- **How:** each step shows the key (or the glowing on-screen button on touch
+  devices) and pays a few coins.
+- **Ending:** the horn ends the drill and the battle's horns and countdown
+  take over.
+- **Skipping:** press Enter or tap "skip" at any time.
+- **Replaying:** the drill appears only once, but it can be replayed from the
+  pause menu.
 
 ## Running it
 
@@ -108,5 +122,6 @@ heroes and bosses.
 | `src/game/player.js` | The knight: movement, sword combat, crossbow, horn |
 | `src/game/game.js` | Orchestration: the battle flow, rewards, saving and the SDK |
 | `src/game/progression.js` | Ranks, boons, crossbows, streaks and medals |
+| `src/game/tutorial.js` | The first-time training drill and its straw dummy |
 | `src/ui` | HUD, menus (pause, results, War Camp, boons) and styles |
 | `src/audio/audio.js` | Procedural music, battle din and sound effects |
