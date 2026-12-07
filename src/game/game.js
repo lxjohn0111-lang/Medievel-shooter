@@ -45,6 +45,7 @@ function defaultState() {
 export class Game {
   constructor(platform) {
     this.platform = platform;
+    platform.migrateLocal?.([SAVE_KEY, SET_KEY]);
     this.U = U;
     this.time = 0;
     this.paused = false; this.adPause = false; this.started = false;
@@ -664,10 +665,18 @@ export class Game {
   }
 
   // ------------------------------------------------------------------ save & settings
-  // a new campaign keeps only the fact that the drill was done
-  restart() { this.save(); this.platform.setItem(SAVE_KEY, JSON.stringify({ tutorialDone: true, hints: this.state.hints })); this.wiping = true; location.reload(); }
+  // a new campaign keeps only the fact that the drill was done. It resets in
+  // place rather than reloading the page: the SDK data module writes about a
+  // second later, and a reload could cut that write off.
+  restart() {
+    this.state = Object.assign(defaultState(), { tutorialDone: true, hints: [...this.hud.shownHints] });
+    this._endingShown = false;
+    this.save();
+    this.hud.closeModal(true); this.setPaused(false);
+    this.equipChanged();
+    this.startBattle(this.campaignDef());
+  }
   save() {
-    if (this.wiping) return;
     this.state.hints = [...this.hud.shownHints];
     try { this.platform.setItem(SAVE_KEY, JSON.stringify(this.state)); } catch (e) { /* ignore */ }
   }

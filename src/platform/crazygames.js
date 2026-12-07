@@ -90,6 +90,19 @@ export class Platform {
     console.warn('[CrazyGames] data module error', e?.code || e?.message || e);
     if (e && e.code === 'dataModuleDisabled') this.dataOff = true;
   }
+  // CrazyGames asks games to copy progress kept in plain localStorage into the
+  // data module once, so a player who played before (or before the data
+  // module was switched on) keeps it. Data already in the module wins.
+  migrateLocal(keys) {
+    if (!this.cloudData) return;
+    for (const k of keys) {
+      try {
+        if (this.sdk.data.getItem(k) !== null) continue;
+        const v = localStorage.getItem(k);
+        if (v !== null) this.sdk.data.setItem(k, v);
+      } catch (e) { this._dataFail(e); }
+    }
+  }
   getItem(key) {
     if (this.cloudData) { try { return this.sdk.data.getItem(key); } catch (e) { this._dataFail(e); } }
     try { return localStorage.getItem(key); } catch (e) { return null; }

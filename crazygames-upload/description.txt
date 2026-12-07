@@ -14,4 +14,4 @@ Features:
 - 15 ranks from Recruit to Warlord, with 15 boons to choose from
 - The War Camp: buy swords, shields, armour and crossbows, replay battles for 3 stars, and march on to harder wars
 - Procedural war music, drums and the din of battle
-- Your progress is saved automatically
+- Your progress is saved automatically, and synced to your CrazyGames account when you are logged in

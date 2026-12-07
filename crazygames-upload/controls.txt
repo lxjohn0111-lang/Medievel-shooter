@@ -1,4 +1,5 @@
 Keyboard and mouse:
+- Click the game: take up your sword (locks the mouse for looking around)
 - WASD or arrow keys: move
 - Mouse: look around
 - Shift: sprint
