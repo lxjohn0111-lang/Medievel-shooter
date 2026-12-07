@@ -67,6 +67,8 @@ export class HUD {
     root.appendChild(this.death);
     // scoreboard
     this.board = h('div', 'board px-frame'); root.appendChild(this.board);
+    // on touch screens ☰ toggles the board; a tap on the board closes it
+    this.board.addEventListener('touchstart', (e) => { e.preventDefault(); this.g.input.closeBoard?.(); }, { passive: false });
     // vitals
     this.vitals = h('div', 'vitals');
     this.vitals.innerHTML = `
@@ -305,8 +307,8 @@ export class HUD {
     const st = B.stats;
     const row = (a, b) => `<div class="r"><span>${a}</span><b>${b}</b></div>`;
     this.board.innerHTML = `<h3 class="title-font">${B.def.name}</h3><div class="sb">${rankName(S.level)} · Level ${S.level}</div>
-      ${row('Kills', st.kills)}${row('Headshots', st.headshots)}${row('Best streak', st.bestStreak)}${row('Banners taken', st.captures)}${row('Deaths', st.deaths)}${row('Damage dealt', Math.round(st.damage))}${row('Gold earned', st.gold)}${row('XP earned', st.xp)}
-      <div class="sb">Sunbanner ${g.army.count('sun')} on the field · Red Host ${g.army.count('red')}</div>`;
+      <div class="rows">${row('Kills', st.kills)}${row('Headshots', st.headshots)}${row('Best streak', st.bestStreak)}${row('Banners taken', st.captures)}${row('Deaths', st.deaths)}${row('Damage dealt', Math.round(st.damage))}${row('Gold earned', st.gold)}${row('XP earned', st.xp)}</div>
+      <div class="sb">Sunbanner ${g.army.count('sun')} on the field · Red Host ${g.army.count('red')}</div>${g.input.touch ? '<div class="sb tclose">Tap to close</div>' : ''}`;
   }
 
   flashStamina() { this.stBar.classList.remove('flash'); void this.stBar.offsetWidth; this.stBar.classList.add('flash'); }

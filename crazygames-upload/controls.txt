@@ -30,5 +30,5 @@ Touch:
 - Swap button: switch between sword and crossbow
 - Circle-arrow button: span the crossbow
 - Heart button: drink a healing draught
-- Horn, scoreboard and pause buttons at the top right
+- Horn, scoreboard and pause buttons at the top right (tap the scoreboard button to open the scoreboard, tap again or tap the board to close it)
 - Tap "skip" on the drill card to skip the training drill

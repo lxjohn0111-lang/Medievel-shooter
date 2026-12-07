@@ -38,6 +38,8 @@ npm run build:cg   # single-file build zipped to crazygames-upload/bannerfall.zi
 
 ## Controls
 
+The default pixel size is Fine. Classic and Chunky can be chosen under Pause → Settings.
+
 | Action | Keyboard and mouse | Touch |
 | --- | --- | --- |
 | Move / look | WASD or arrow keys / mouse | Left stick / drag on the right |
@@ -48,7 +50,7 @@ npm run build:cg   # single-file build zipped to crazygames-upload/bannerfall.zi
 | Crossbow: aim / loose / span | Right click / left click / R | 🛡 / ⚔ / ⟳ |
 | Healing draught | F | ♥ |
 | Horn call (kill streak) | G | ♫ |
-| Battle scoreboard | Hold Tab | ☰ |
+| Battle scoreboard | Hold Tab | ☰ (tap to open, tap again to close) |
 | Pause | P or Esc | II |
 
 ## The war

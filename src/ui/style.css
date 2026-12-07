@@ -381,12 +381,19 @@ body.touchmode .arms .k { display: none; }
 .deathcam .dc { font-size: calc(18px * var(--s)); color: var(--gold); margin-top: 18px; }
 .deathcam .da .btn { width: auto; margin-top: 16px; text-align: center; display: inline-block; }
 
-.board { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(90vw, calc(420px * var(--s))); padding: calc(18px * var(--s)); display: none; }
+.board { position: absolute; z-index: 20; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(90vw, calc(480px * var(--s))); max-height: calc(100% - 24px); overflow: hidden; padding: calc(18px * var(--s)); display: none; }
 .board.on { display: block; }
 .board h3 { margin: 0; font-size: calc(30px * var(--s)); color: var(--gold); font-weight: 400; text-align: center; }
 .board .sb { text-align: center; font-size: max(var(--fmin, 0px), calc(13px * var(--s))); opacity: 0.8; margin: 4px 0 10px; }
 .board .r { display: flex; justify-content: space-between; font-size: calc(16px * var(--s)); padding: 3px 0; border-bottom: 2px solid rgba(232, 193, 112, 0.12); }
 .board .r b { color: var(--gold); font-weight: 400; }
+/* phones: bigger type sized for the thumb controls, two columns so it fits a short landscape screen, tap to close */
+body.touchmode .board { --s: var(--ts, 1); width: min(78vw, calc(560px * var(--s))); padding: calc(12px * var(--s)) calc(18px * var(--s)); pointer-events: auto; }
+body.touchmode .board h3 { font-size: calc(26px * var(--s)); }
+body.touchmode .board .sb { font-size: max(var(--fmin, 0px), calc(12px * var(--s))); margin: 2px 0 6px; }
+body.touchmode .board .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(24px * var(--s)); margin-bottom: 6px; }
+body.touchmode .board .r { font-size: max(11px, calc(15px * var(--s))); }
+.board .tclose { margin: 0; color: var(--gold2); }
 
 /* results, war camp and campaign */
 .results { width: min(94vw, calc(760px * var(--s))); max-height: 92vh; overflow-y: auto; padding: calc(22px * var(--s)); text-align: center; }

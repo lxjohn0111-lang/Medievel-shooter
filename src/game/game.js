@@ -52,7 +52,9 @@ export class Game {
     this.inCombat = false; this.combatT = 0;
     this.streak = 0; this.ready = []; this.multi = 0; this.lastKillT = -99;
     this.rallyT = 0; this.dmgTakenMul = 1; this.fovPunch = 0;
-    this.settings = Object.assign({ master: 0.8, music: 0.55, sfx: 0.9, sens: 1, pixel: 3, quality: 'high', invertY: false }, this._load(SET_KEY) || {});
+    const savedSet = this._load(SET_KEY) || {};
+    if (!(savedSet.v >= 2)) delete savedSet.pixel; // Fine became the default pixel size: settings saved before that take it once
+    this.settings = Object.assign({ master: 0.8, music: 0.55, sfx: 0.9, sens: 1, pixel: 2, quality: 'high', invertY: false }, savedSet, { v: 2 });
   }
 
   _load(key) { try { const s = this.platform.getItem(key); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -845,7 +847,8 @@ export class Game {
       if (hud.modal) { if (hud.modal.kind === 'pause') hud.closeModal(); }
       else if (this.started && !this.battle?.over) openPause(this);
     }
-    hud.scoreboard(inp.keys.has('Tab') && !hud.modal);
+    if (hud.modal && inp.tBoard) inp.closeBoard();
+    hud.scoreboard(!!(inp.keys.has('Tab') || inp.tBoard) && !hud.modal);
     if (hud.modal?.kind === 'perks' && this.perkKeys) for (let i = 0; i < 3; i++) if (k.has('Digit' + (i + 1))) this.perkKeys(i);
     if (hud.modal) { k.delete('Digit1'); k.delete('Digit2'); }
   }

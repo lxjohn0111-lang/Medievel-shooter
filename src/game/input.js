@@ -84,6 +84,7 @@ export class Input {
   get blockHeld() { return this.enabled && (this.rmb || this.tBlock); }
   get sprint() { return this.enabled && (this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') || this.tSprint); }
 
+  closeBoard() { this.tBoard = false; this.touchRoot?.querySelector('.t-map')?.classList.remove('lock'); }
   endFrame() { this.pressed.clear(); this.released.clear(); this.mouseDX = 0; this.mouseDY = 0; }
 
   // ---------------------------------------------------------------- touch
@@ -116,18 +117,19 @@ export class Input {
         if (k === 'attack') { this.tAttack = true; this.pressed.add('Mouse0'); }
         else if (k === 'block') { this.tBlock = true; this.pressed.add('Mouse2'); }
         else if (k === 'sprint') { this.tSprint = !this.tSprint; b.classList.toggle('lock', this.tSprint); }
+        else if (k === 'Tab') { this.tBoard = !this.tBoard; b.classList.toggle('lock', this.tBoard); }
         else { this.pressed.add(k); this.keys.add(k); }
       }, { passive: false });
       b.addEventListener('touchend', (e) => {
         e.preventDefault(); b.classList.remove('on');
         if (k === 'attack') { this.tAttack = false; this.released.add('Mouse0'); }
         else if (k === 'block') { this.tBlock = false; this.released.add('Mouse2'); }
-        else if (k !== 'sprint') { this.keys.delete(k); this.released.add(k); }
+        else if (k !== 'sprint' && k !== 'Tab') { this.keys.delete(k); this.released.add(k); }
       }, { passive: false });
     }
     window.addEventListener('touchstart', (e) => {
       for (const t of e.changedTouches) {
-        if (t.target.closest && (t.target.closest('.tbtn') || t.target.closest('.stick') || t.target.closest('.panel'))) continue;
+        if (t.target.closest && (t.target.closest('.tbtn') || t.target.closest('.stick') || t.target.closest('.panel') || t.target.closest('.board'))) continue;
         if (lookId === null && t.clientX > window.innerWidth * 0.35) { lookId = t.identifier; lx = t.clientX; ly = t.clientY; }
       }
     }, { passive: true });
