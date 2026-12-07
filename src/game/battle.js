@@ -342,8 +342,8 @@ export class Battle {
     if (!this.live) {
       this.introT += dt;
       const it = this.introT;
-      if (it > 0.4 && !this.introBanner) { this.introBanner = true; g.hud.showBanner(this.def.name, this.def.sub, true, 4.2); g.audio.play('drumroll', 1); }
-      if (it > 1.6 && !this.introLine && this.captain) { this.introLine = true; g.hud.bubble(this.captain, this.def.intro); }
+      if (it > 0.4 && !this.introBanner) { this.introBanner = true; g.hud.showBanner(this.def.name, this.def.sub, true, 3.0); g.audio.play('drumroll', 1); }
+      if (it > 0.9 && !this.introLine && this.captain) { this.introLine = true; g.hud.bubble(this.captain, this.def.intro); }
       if (it > 3.4 && !this.horn1) { this.horn1 = true; g.audio.play('warhorn', 0.9); g.hud.countdown?.(3); }
       if (it > 4.6 && !this.horn2) { this.horn2 = true; g.audio.play('enemyHorn', 0.8); army.cheer = new Set(['sun', 'red']); g.audio.play('crowd', 1); }
       if (it > 6.4) {

@@ -232,8 +232,11 @@ export class HUD {
   }
   countdown(n) {
     let i = n;
+    // the captain has had his say: clear the field for the count
+    for (const b of this.bubbles) { b.e.remove(); b.t = 99; }
     const show = () => {
       this.count.textContent = i > 0 ? i : 'Charge!';
+      this.count.classList.toggle('num', i > 0);
       this.count.classList.remove('on'); void this.count.offsetWidth; this.count.classList.add('on');
       if (i > 0) { this.g.audio.play('drum', 1); i--; setTimeout(show, 1000); } else setTimeout(() => this.count.classList.remove('on'), 900);
     };

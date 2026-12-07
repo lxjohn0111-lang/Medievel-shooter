@@ -335,6 +335,7 @@ body.touchmode .tut { bottom: auto; top: calc(58px * var(--s) + 8px); --s: var(-
 
 .countdown { position: absolute; left: 0; right: 0; top: 34%; text-align: center; font-size: calc(110px * var(--s)); color: var(--gold); text-shadow: 4px 4px 0 var(--ink); opacity: 0; }
 .countdown.on { animation: cd 0.95s ease-out forwards; }
+.countdown.num { font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: calc(150px * var(--s)); top: 33%; color: #ffd98a; text-shadow: 6px 6px 0 var(--ink), -3px -3px 0 var(--ink), 3px -3px 0 var(--ink), -3px 3px 0 var(--ink), 0 0 40px rgba(255, 170, 60, 0.55); }
 @keyframes cd { 0% { opacity: 0; transform: scale(2); } 15% { opacity: 1; transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(0.85); } }
 
 .arms { position: absolute; right: calc(22px * var(--s)); bottom: calc(108px * var(--s)); display: flex; flex-direction: column; align-items: flex-end; gap: calc(6px * var(--s)); text-shadow: 2px 2px 0 var(--ink); }
