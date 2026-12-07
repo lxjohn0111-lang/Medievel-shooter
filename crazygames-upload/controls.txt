@@ -1,0 +1,32 @@
+Keyboard and mouse:
+- WASD or arrow keys: move
+- Mouse: look around
+- Shift: sprint
+- Space: jump
+- C or Q: dodge roll
+- 1: sword and shield
+- 2, V or mouse wheel: switch to the crossbow and back
+- Sword, left click: strike (tap again for a 3-hit combo)
+- Sword, hold left click: charged heavy blow
+- Sword, right click: raise your shield (block just before a hit to parry)
+- Sword, left click while blocking: shield bash
+- Crossbow, right click: aim
+- Crossbow, left click: loose a bolt
+- Crossbow, R: span (reload)
+- F: drink a healing draught
+- G: sound a horn call (earned with kill streaks)
+- Hold Tab: battle scoreboard
+- P or Esc: pause
+
+Touch:
+- Left stick: move
+- Drag on the right side of the screen: look around
+- Sword button: attack, or loose a bolt (hold for a heavy blow)
+- Shield button: block / parry, or aim the crossbow
+- Lightning button: dodge roll
+- Arrow button: jump
+- Double-arrow button: sprint
+- Swap button: switch between sword and crossbow
+- Circle-arrow button: span the crossbow
+- Heart button: drink a healing draught
+- Horn, scoreboard and pause buttons at the top right
