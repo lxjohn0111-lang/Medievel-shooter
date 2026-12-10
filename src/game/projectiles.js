@@ -186,7 +186,7 @@ export class Projectiles {
       const cx = a.x + abx * t - P.pos.x, cz = a.z + abz * t - P.pos.z, cy = a.y + aby * t - P.pos.y;
       if (cx * cx + cz * cz < 0.45 * 0.45 && cy > 0 && cy < 1.9) {
         const r = P.takeHit(p.dmg, p.shooter ? p.shooter.pos : a, 'arrow', p.shooter);
-        if (r === 'hit') { g.audio.play('arrowHit', 1); g.fx.blood(P.pos.x, P.pos.y + 1.3, P.pos.z, 5); g.hud.arrowHit?.(a); }
+        if (r === 'hit') { g.audio.play('arrowHit', 1); g.fx.hit(P.pos.x, P.pos.y + 1.3, P.pos.z, 5); g.hud.arrowHit?.(a); }
         else if (r === 'blocked') g.audio.play('arrowHit', 0.7);
         return 'gone';
       }
@@ -218,7 +218,7 @@ export class Projectiles {
     } else {
       if (near) {
         if (o.def.undead) g.fx.bone(p.p.x, o.pos.y + cy, p.p.z, head ? 14 : 6);
-        else { g.fx.blood(p.p.x, o.pos.y + cy, p.p.z, head ? 14 : 6); if (head) g.fx.bloodBurst(p.p.x, o.pos.y + cy, p.p.z, _d.copy(p.v).normalize(), 18); }
+        else { g.fx.hit(p.p.x, o.pos.y + cy, p.p.z, head ? 14 : 6); if (head) g.fx.hitBurst(p.p.x, o.pos.y + cy, p.p.z, _d.copy(p.v).normalize(), 18); }
         g.audio.play(o.def.undead ? 'hitBone' : 'arrowHit', 0.8, o.pos);
       }
       // the arrow stays in the body

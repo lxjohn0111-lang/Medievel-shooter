@@ -305,8 +305,8 @@ export class Game {
       const und = e.def.undead;
       if (und) { this.fx.bone(e.pos.x, hy, e.pos.z, crit ? 18 : 10); this.audio.play('hitBone', 1, e.pos); }
       else {
-        this.fx.blood(e.pos.x, hy, e.pos.z, crit ? 18 : 10); this.audio.play('hitFlesh', 1, e.pos);
-        if (r.killed || crit) this.fx.bloodBurst(e.pos.x, hy, e.pos.z, _v.set(e.pos.x - P.pos.x, 0.4, e.pos.z - P.pos.z).normalize(), r.killed ? 22 : 12);
+        this.fx.hit(e.pos.x, hy, e.pos.z, crit ? 18 : 10); this.audio.play('hitFlesh', 1, e.pos);
+        if (r.killed || crit) this.fx.hitBurst(e.pos.x, hy, e.pos.z, _v.set(e.pos.x - P.pos.x, 0.4, e.pos.z - P.pos.z).normalize(), r.killed ? 22 : 12);
       }
       if (S.sword >= 4) this.fx.sparks(e.pos.x, hy, e.pos.z, 8, [1.2, 0.6, 0.15]);
       if (crit) this.audio.play('crit', 0.8);

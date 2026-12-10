@@ -10,7 +10,9 @@ void main(){
   vCol = aCol; vShape = aSize.y;
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = max(1.0, aSize.x * uScale / max(-mv.z, 0.05));
+  // a particle right at the lens would fill the screen as one big disc: skip it
+  if (-mv.z < 0.45) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; }
+  gl_PointSize = max(1.0, aSize.x * uScale / -mv.z);
 }`;
 const FS_SOLID = /* glsl */ `
 varying vec4 vCol; varying float vShape;
@@ -118,8 +120,12 @@ export class FX {
     for (let i = 0; i < n; i++) this.glow.emit(x, y, z, rnd(-4, 4), rnd(-1, 5), rnd(-4, 4), col[0] * 1.5, col[1] * 1.4, col[2], 1, rnd(0.03, 0.06), rnd(0.2, 0.5), { grav: 12, drag: 1.5 });
     this.flash(x, y, z, 0xffc070, 3, 0.12);
   }
-  blood(x, y, z, n = 10) {
-    for (let i = 0; i < n; i++) this.solid.emit(x, y, z, rnd(-2.2, 2.2), rnd(0, 3.5), rnd(-2.2, 2.2), rnd(0.35, 0.55), 0.03, 0.03, 1, rnd(0.04, 0.08), rnd(0.4, 0.8), { grav: 11, drag: 1 });
+  // hit feedback without blood: pale flecks of dust and torn cloth, and a
+  // small puff where the blow landed
+  hit(x, y, z, n = 10) {
+    const k = Math.max(3, Math.round(n * 0.6));
+    for (let i = 0; i < k; i++) { const v = rnd(0.62, 0.86); this.solid.emit(x, y, z, rnd(-1.8, 1.8), rnd(0.3, 2.6), rnd(-1.8, 1.8), v, v * 0.95, v * 0.84, 1, rnd(0.03, 0.06), rnd(0.25, 0.5), { grav: 9, drag: 1.6 }); }
+    this.solid.emit(x, y, z, rnd(-0.3, 0.3), rnd(0.2, 0.6), rnd(-0.3, 0.3), 0.66, 0.62, 0.56, 0.55, rnd(0.16, 0.24), rnd(0.3, 0.5), { drag: 3, grow: 0.8, shape: 1 });
   }
   bone(x, y, z, n = 10) {
     for (let i = 0; i < n; i++) this.solid.emit(x, y, z, rnd(-2.5, 2.5), rnd(0, 4), rnd(-2.5, 2.5), 0.85, 0.82, 0.7, 1, rnd(0.04, 0.09), rnd(0.4, 0.9), { grav: 11, drag: 1 });
@@ -176,8 +182,11 @@ export class FX {
     if (fire) this.glow.emit(x + rnd(-0.2, 0.2), y + rnd(-0.2, 0.2), z + rnd(-0.2, 0.2), rnd(-0.3, 0.3), rnd(0, 0.6), rnd(-0.3, 0.3), 1.9, 0.75, 0.2, 1, rnd(0.25, 0.45), rnd(0.25, 0.45), { grow: -0.6 });
     this.solid.emit(x, y, z, rnd(-0.2, 0.2), rnd(0.2, 0.6), rnd(-0.2, 0.2), 0.22, 0.2, 0.2, 0.7, rnd(0.3, 0.5), rnd(1, 2), { grow: 0.6, drag: 0.4, shape: 1 });
   }
-  bloodBurst(x, y, z, dir, n = 16) {
-    for (let i = 0; i < n; i++) this.solid.emit(x, y, z, dir.x * rnd(1, 4) + rnd(-1.5, 1.5), rnd(0.5, 3.5), dir.z * rnd(1, 4) + rnd(-1.5, 1.5), rnd(0.35, 0.55), 0.03, 0.03, 1, rnd(0.04, 0.09), rnd(0.5, 0.9), { grav: 11, drag: 0.8 });
+  // a heavier blow, kill or headshot: the flecks fly on in the blow's direction
+  hitBurst(x, y, z, dir, n = 16) {
+    const k = Math.max(4, Math.round(n * 0.6));
+    for (let i = 0; i < k; i++) { const v = rnd(0.62, 0.86); this.solid.emit(x, y, z, dir.x * rnd(1, 3.5) + rnd(-1.2, 1.2), rnd(0.5, 3), dir.z * rnd(1, 3.5) + rnd(-1.2, 1.2), v, v * 0.95, v * 0.84, 1, rnd(0.03, 0.07), rnd(0.35, 0.7), { grav: 10, drag: 1 }); }
+    for (let i = 0; i < 2; i++) this.solid.emit(x + dir.x * 0.3, y, z + dir.z * 0.3, dir.x * rnd(0.4, 1), rnd(0.2, 0.8), dir.z * rnd(0.4, 1), 0.66, 0.62, 0.56, 0.5, rnd(0.2, 0.3), rnd(0.4, 0.7), { drag: 2.5, grow: 0.9, shape: 1 });
   }
   hornBlast(x, y, z) {
     for (let i = 0; i < 70; i++) { const a = i / 70 * Math.PI * 2, s = 9; this.glow.emit(x + Math.cos(a), y + 0.3, z + Math.sin(a), Math.cos(a) * s, rnd(0.2, 1), Math.sin(a) * s, 1.6, 1.25, 0.5, 1, rnd(0.08, 0.14), 0.8, { drag: 1.6 }); }

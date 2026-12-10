@@ -387,7 +387,7 @@ export class Soldier {
       const off = Math.abs(angleDiff(this.yaw, toT));
       if (dist < reach + P.radius + 0.35 && off < 1.2 && Math.abs(P.pos.y - this.pos.y) < 2.2) {
         const r = P.takeHit(this.dmg * (mv.mult || 1), this.pos, mv.kind || 'melee', this);
-        if (r === 'hit') { g.audio.play('hitPlayer', 1); g.fx.blood(P.pos.x, P.pos.y + 1.2, P.pos.z, 6); }
+        if (r === 'hit') { g.audio.play('hitPlayer', 1); g.fx.hit(P.pos.x, P.pos.y + 1.2, P.pos.z, 6); }
         if (r === 'parried') this.staggerFor(1.3);
       } else g.audio.play('whiff', 0.6, this.pos);
       return;
@@ -400,7 +400,7 @@ export class Soldier {
       if (r.blocked) { if (near) { g.fx.sparks(t.pos.x, hy, t.pos.z, 6); g.audio.play('clang', 0.45, t.pos); } }
       else if (near) {
         if (t.def.undead) { g.fx.bone(t.pos.x, hy, t.pos.z, 6); g.audio.play('hitBone', 0.5, t.pos); }
-        else { g.fx.blood(t.pos.x, hy, t.pos.z, 7); g.audio.play('hitFlesh', 0.5, t.pos); }
+        else { g.fx.hit(t.pos.x, hy, t.pos.z, 7); g.audio.play('hitFlesh', 0.5, t.pos); }
       }
     } else if (near) g.audio.play('whiff', 0.35, this.pos);
   }
@@ -534,7 +534,7 @@ export class Soldier {
           this.trampled.add(o);
           const fling = new THREE.Vector3(fx * 7 + dx / (d || 1) * 3, 5, fz * 7 + dz / (d || 1) * 3);
           o.receiveHit(this.dmg * (o.def.rider ? 0.5 : 1.5), 'trample', this, { fling });
-          if (this.distTo(P.pos) < 35) { g.audio.play('hitFlesh', 0.8, o.pos); g.fx.blood(o.pos.x, o.pos.y + 1.2, o.pos.z, 10); }
+          if (this.distTo(P.pos) < 35) { g.audio.play('hitFlesh', 0.8, o.pos); g.fx.hit(o.pos.x, o.pos.y + 1.2, o.pos.z, 10); }
         }
       }
       if (this.team === 'red' && !P.dead && !this.trampled.has(P)) {
