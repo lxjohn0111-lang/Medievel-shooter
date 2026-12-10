@@ -11,7 +11,7 @@ void main(){
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   gl_Position = projectionMatrix * mv;
   // a particle right at the lens would fill the screen as one big disc: skip it
-  if (-mv.z < 0.45) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; }
+  if (-mv.z < 0.45) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 1.0; return; }
   gl_PointSize = max(1.0, aSize.x * uScale / -mv.z);
 }`;
 const FS_SOLID = /* glsl */ `
